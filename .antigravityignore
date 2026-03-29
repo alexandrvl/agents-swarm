@@ -1,0 +1,12 @@
+# AI-Specific Ignore rules
+# These directories contain ephemeral, large, or binary data that AI tools should not scan.
+
+venv/
+.venv/
+sandbox_ws/
+__pycache__/
+swarm_state.db*
+.fuse_hidden*
+*.pyc
+node_modules/
+.npm-global/

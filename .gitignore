@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+env/
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+.mypy_cache/
+.pytest_cache/
+
+# Environments
+.env
+env.example
+.venv
+.environment
+
+# Swarm State
+swarm_state.db
+swarm_state.db-shm
+swarm_state.db-wal
+
+# Workspaces
+sandbox_ws/
+
+# OS / System
+.DS_Store
+Thumbs.db
+.fuse_hidden*
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo

@@ -1,0 +1,39 @@
+#cloud-config
+package_update: true
+package_upgrade: true
+packages:
+  - build-essential
+  - curl
+  - git
+  - python3
+  - python3-pip
+  - unzip
+  - zip
+  - ripgrep
+
+runcmd:
+  # Install Docker globally
+  - curl -fsSL https://get.docker.com | sh
+  - usermod -aG docker ubuntu
+  
+  # Switch to ubuntu user to install user-level SDKs (NVM, Rust, SDKMAN)
+  - |
+    sudo -i -u ubuntu bash << 'USER_EOF'
+    set -x  # ENABLE DEBUG LOGGING: Print every command as it runs
+    # 1. NVM & Node
+    curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
+    export NVM_DIR="/home/ubuntu/.nvm"
+    [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+    nvm install node
+    
+    # 2. Rust
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+    
+    # 3. SDKMAN & Java 26
+    curl -s "https://get.sdkman.io?ci=true" | bash
+    export SDKMAN_DIR="/home/ubuntu/.sdkman"
+    [[ -s "$SDKMAN_DIR/bin/sdkman-init.sh" ]] && source "$SDKMAN_DIR/bin/sdkman-init.sh"
+    
+    # Install Java 26 (falls back to latest LTS if a specific 26 build is unavailable)
+    sdk install java 26-tem || sdk install java
+    USER_EOF

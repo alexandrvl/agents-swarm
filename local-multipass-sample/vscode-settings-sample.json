@@ -1,0 +1,31 @@
+{
+    "redhat.telemetry.enabled": true,
+    "editor.fontSize": 20,
+    "chat.editor.fontSize": 20,
+    "chat.fontSize": 20,
+    "markdown.preview.fontSize": 20,
+    "java.debug.settings.hotCodeReplace": "auto",
+    "kilo-code.allowedCommands": [
+        "git log",
+        "git diff",
+        "git show",
+        "./gradlew test --tests \"*EmsweDataRetrievalClientIntegrationTest*\" --info --quiet",
+        "./gradlew test"
+    ],
+    "kilo-code.deniedCommands": [],
+    "terminal.integrated.commandsToSkipShell": [
+        "kilo-code.new.agentManagerOpen",
+        "kilo-code.new.agentManager.showTerminal"
+    ],
+    "terminal.integrated.profiles.linux": {
+      "Multipass VM": {
+        "path": "/home/alexandrs/bin/mp-env.sh",
+        "icon": "vm",
+        "args": [],
+        "overrideName": true
+      }
+   },
+   "terminal.integrated.defaultProfile.linux": "Multipass VM",
+   "terminal.integrated.env.linux": {
+   }
+}

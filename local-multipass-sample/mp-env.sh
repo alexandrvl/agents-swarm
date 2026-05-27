@@ -24,7 +24,7 @@ if ! multipass info "$INSTANCE_NAME" >/dev/null 2>&1; then
     echo "(This will take a few minutes to download tools and configure the VM. Grab a coffee!)"
     
     # Launch referencing the external file
-    multipass launch --name "$INSTANCE_NAME" --cpus 4 --memory 8G --disk 40G --cloud-init "$CLOUD_INIT_FILE"
+    multipass launch --name "$INSTANCE_NAME" --cpus 4 --memory 8G --disk 40G --cloud-init "$CLOUD_INIT_FILE" --timeout 1200
     
     # Wait for background cloud-init to finish
     echo "Waiting for package installations to finish..."

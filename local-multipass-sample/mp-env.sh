@@ -41,6 +41,11 @@ if ! multipass info "$INSTANCE_NAME" | grep -q "$HOST_DIR"; then
     multipass mount "$HOST_DIR" "$INSTANCE_NAME":"$MOUNT_TARGET"
 fi
 
+
+if ! multipass exec "$INSTANCE_NAME" -- bash -l -c "[ -d '$MOUNT_TARGET' ]"; then
+    multipass exec "$INSTANCE_NAME" -- bash -l -c "mkdir -p '$MOUNT_TARGET'"
+fi
+
 # 4. Strip VS Code variables
 unset VSCODE_CWD
 unset VSCODE_INJECTION
